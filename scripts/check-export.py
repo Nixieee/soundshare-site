@@ -84,9 +84,13 @@ sound_check = pages["/audio-sharing-on-mac/"]
 if not any(attrs.get("id") == "sound-check" for _, attrs in sound_check.tags):
     errors.append("Missing shareable headphone check")
 provider = os.getenv("NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN", "").strip()
+if provider and not provider.isdecimal():
+    errors.append("Invalid App Store provider identifier")
+if not provider and os.getenv("GITHUB_ACTIONS") == "true":
+    errors.append("Deployment missing APP_STORE_PROVIDER_TOKEN")
 for route, page in pages.items():
     banner = page.attr("meta", "name", "apple-itunes-app", "content") or ""
-    if provider and f"affiliate-data=pt={provider}&ct=website&mt=12" not in banner:
+    if provider and f"affiliate-data=pt={provider}&ct=website&mt=8" not in banner:
         errors.append(f"{route}: missing or incorrect banner attribution")
     store_links = [urlsplit(a["href"]) for tag, a in page.tags if tag == "a" and
                    (a.get("data-placement") or "apps.apple.com" in a.get("href", ""))]
@@ -94,11 +98,11 @@ for route, page in pages.items():
         errors.append(f"{route}: missing download link")
     for link in store_links:
         query = parse_qs(link.query)
-        if (link.hostname != "apps.apple.com" or not link.path.endswith("/id6742040464")
-                or query.get("ct") != ["website"] or query.get("mt") != ["12"]):
-            errors.append(f"{route}: unexpected App Store destination or campaign")
-        if provider and query.get("pt") != [provider]:
-            errors.append(f"{route}: missing or incorrect provider token")
+        if link.scheme != "https" or link.hostname != "apps.apple.com" or not link.path.endswith("/id6742040464"):
+            errors.append(f"{route}: unexpected App Store destination")
+        if provider and (link.path != "/app/apple-store/id6742040464" or query.get("pt") != [provider]
+                         or query.get("ct") != ["website"] or query.get("mt") != ["8"]):
+            errors.append(f"{route}: missing or incorrect website attribution")
         counts["app_store_links"] += 1
 if not provider:
     print("Provider token unset. App Store campaign attribution is unavailable in this build.", file=sys.stderr)

@@ -3,16 +3,14 @@ import type { Metadata } from "next"
 export const SITE_URL = "https://soundshare.app"
 export const APP_STORE_URL =
   "https://apps.apple.com/us/app/soundshare-audio-sharing/id6742040464"
-// Keep Apple downloads together until individual pages reach reporting thresholds.
-export const APP_STORE_PROVIDER = process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN?.trim()
-export const APP_STORE_CAMPAIGN = "website"
-export function appStoreDownloadUrl() {
-  const url = new URL(APP_STORE_URL)
-  if (APP_STORE_PROVIDER) url.searchParams.set("pt", APP_STORE_PROVIDER)
-  url.searchParams.set("ct", APP_STORE_CAMPAIGN)
-  url.searchParams.set("mt", "12")
-  return url.toString()
-}
+
+// App Store Connect generates this campaign for all website placements.
+// Apple routes the link to the visitor's Mac storefront.
+const provider = process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN?.trim()
+export const APP_STORE_ATTRIBUTION = provider ? `pt=${encodeURIComponent(provider)}&ct=website&mt=8` : ""
+export const APP_STORE_DOWNLOAD_URL = APP_STORE_ATTRIBUTION
+  ? `https://apps.apple.com/app/apple-store/id6742040464?${APP_STORE_ATTRIBUTION}`
+  : APP_STORE_URL
 
 export const APP_VERSION = "2.2.2"
 export const MINIMUM_MACOS = "macOS 14 or later"

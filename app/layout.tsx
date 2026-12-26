@@ -1,7 +1,7 @@
 import './globals.css';
 import './landing.css';
 import type { Metadata } from 'next';
-import { APP_STORE_CAMPAIGN, APP_STORE_PROVIDER, APP_STORE_URL, SITE_URL } from '@/lib/site';
+import { APP_STORE_ATTRIBUTION, APP_STORE_URL, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const analyticsScriptUrl = process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL;
-  const affiliateData = APP_STORE_PROVIDER ? `, affiliate-data=pt=${APP_STORE_PROVIDER}&ct=${APP_STORE_CAMPAIGN}&mt=12` : '';
+  const affiliateData = APP_STORE_ATTRIBUTION ? `, affiliate-data=${APP_STORE_ATTRIBUTION}` : '';
 
   return (
     <html lang="en" suppressHydrationWarning>

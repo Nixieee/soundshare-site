@@ -1,5 +1,5 @@
 import { ContentPageLayout } from "@/components/content-page-layout"
-import { US_LIFETIME_PRICE, APPLE_REFUND_GUIDE, appStoreDownloadUrl, APP_VERSION, createPageMetadata } from "@/lib/site"
+import { US_LIFETIME_PRICE, APPLE_REFUND_GUIDE, APP_STORE_DOWNLOAD_URL, APP_VERSION, createPageMetadata } from "@/lib/site"
 
 export const metadata = createPageMetadata({
   title: "SoundShare Support",
@@ -37,7 +37,7 @@ export default function SupportPage() {
       <section>
         <h2>Install and open SoundShare</h2>
         <ol>
-          <li><a href={appStoreDownloadUrl()}>Install SoundShare from the Mac App Store</a>.</li>
+          <li><a href={APP_STORE_DOWNLOAD_URL}>Install SoundShare from the Mac App Store</a>.</li>
           <li>Open the app from Applications. SoundShare places its icon in the menu bar at the top of the screen.</li>
           <li>If you cannot see the icon, check any menu-bar management app you use, or quit and reopen SoundShare.</li>
           <li>Connect the intended headphones in System Settings → Bluetooth before selecting them in the app.</li>

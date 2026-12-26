@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
-import { appStoreDownloadUrl } from "@/lib/site"
+import { APP_STORE_DOWNLOAD_URL } from "@/lib/site"
 
 interface AppStoreLinkProps {
   children: ReactNode
@@ -24,7 +24,7 @@ export function AppStoreLink({ children, className, style, campaign = "website",
     analyticsWindow.plausible?.("App Store Click", { props: detail })
   }
 
-  return <a href={appStoreDownloadUrl()} className={className} style={style} onClick={trackClick} data-campaign={campaignToken} data-placement={placement} aria-label={label}>{children}</a>
+  return <a href={APP_STORE_DOWNLOAD_URL} className={className} style={style} onClick={trackClick} data-campaign={campaignToken} data-placement={placement} aria-label={label}>{children}</a>
 }
 
 interface AppStoreBadgeProps {
