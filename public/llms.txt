@@ -13,7 +13,7 @@ SoundShare is an independent macOS menu-bar app by Nikolay Kalchev. It lets peop
 - Synchronization: uses CoreAudio drift compensation
 - Battery: shown when a connected device reports battery information to macOS
 - Audio scope: Mac output audio; SoundShare does not route microphones
-- Access: 30-minute production trial, then a $6.99 lifetime in-app purchase in the US; regional App Store prices vary
+- Access: 30-minute free trial. Lifetime access costs $4.99 in the US. Regional App Store prices vary.
 - Subscription: none
 - Account: none
 - Privacy: SoundShare does not collect listening history or inspect the media being played

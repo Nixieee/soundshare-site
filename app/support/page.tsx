@@ -1,5 +1,5 @@
 import { ContentPageLayout } from "@/components/content-page-layout"
-import { US_LIFETIME_PRICE, APPLE_REFUND_GUIDE, APP_STORE_URL, APP_VERSION, createPageMetadata } from "@/lib/site"
+import { US_LIFETIME_PRICE, APPLE_REFUND_GUIDE, appStoreDownloadUrl, APP_VERSION, createPageMetadata } from "@/lib/site"
 
 export const metadata = createPageMetadata({
   title: "SoundShare Support",
@@ -10,12 +10,6 @@ export const metadata = createPageMetadata({
 
 const contactUrl =
   "mailto:nikolay.a.kalchev@gmail.com?subject=SoundShare%20Support&body=Mac%20model%3A%0AmacOS%20version%3A%0ASoundShare%20version%3A%0AHeadphone%20models%3A%0A%0AWhat%20happened%3A%0A"
-const supportAppStoreUrl = new URL(APP_STORE_URL)
-supportAppStoreUrl.searchParams.set("ct", "support-install")
-supportAppStoreUrl.searchParams.set("mt", "12")
-if (process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN) {
-  supportAppStoreUrl.searchParams.set("pt", process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN)
-}
 
 export default function SupportPage() {
   return (
@@ -43,7 +37,7 @@ export default function SupportPage() {
       <section>
         <h2>Install and open SoundShare</h2>
         <ol>
-          <li><a href={supportAppStoreUrl.toString()}>Install SoundShare from the Mac App Store</a>.</li>
+          <li><a href={appStoreDownloadUrl()}>Install SoundShare from the Mac App Store</a>.</li>
           <li>Open the app from Applications. SoundShare places its icon in the menu bar at the top of the screen.</li>
           <li>If you cannot see the icon, check any menu-bar management app you use, or quit and reopen SoundShare.</li>
           <li>Connect the intended headphones in System Settings → Bluetooth before selecting them in the app.</li>
@@ -53,7 +47,7 @@ export default function SupportPage() {
       <section>
         <h2>Trial and lifetime access</h2>
         <p>
-          The production app includes one 30-minute trial. Lifetime access is a one-time in-app
+          SoundShare includes one free 30-minute trial. Lifetime access is a one-time in-app
           purchase—currently {US_LIFETIME_PRICE} in the US, with the local price shown by Apple before purchase.
           There is no SoundShare subscription or account.
         </p>

@@ -3,7 +3,9 @@ import json
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import parse_qs, urlsplit, unquote
+import os
+import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1] / 'out'
@@ -73,6 +75,33 @@ for route, page in pages.items():
         if tag == 'img':
             check('alt' in attrs, f'image without alt: {reference}')
             check('width' in attrs and 'height' in attrs, f'image without dimensions: {reference}')
+# Product and acquisition checks on the actual exported HTML.
+home_links = {a.get("href") for tag, a in pages["/"].tags if tag == "a"}
+for path in ("/audio-sharing-on-mac/", "/connect-two-airpods-to-mac/", "/connect-multiple-bluetooth-headphones-to-mac/"):
+    if path not in home_links:
+        errors.append(f"Missing homepage link to {path}")
+sound_check = pages["/audio-sharing-on-mac/"]
+if not any(attrs.get("id") == "sound-check" for _, attrs in sound_check.tags):
+    errors.append("Missing shareable headphone check")
+provider = os.getenv("NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN", "").strip()
+for route, page in pages.items():
+    banner = page.attr("meta", "name", "apple-itunes-app", "content") or ""
+    if provider and f"affiliate-data=pt={provider}&ct=website&mt=12" not in banner:
+        errors.append(f"{route}: missing or incorrect banner attribution")
+    store_links = [urlsplit(a["href"]) for tag, a in page.tags if tag == "a" and
+                   (a.get("data-placement") or "apps.apple.com" in a.get("href", ""))]
+    if not store_links and (route in ("/", "/support/") or any(a.get("data-placement") == "guide-hero" for _, a in page.tags)):
+        errors.append(f"{route}: missing download link")
+    for link in store_links:
+        query = parse_qs(link.query)
+        if (link.hostname != "apps.apple.com" or not link.path.endswith("/id6742040464")
+                or query.get("ct") != ["website"] or query.get("mt") != ["12"]):
+            errors.append(f"{route}: unexpected App Store destination or campaign")
+        if provider and query.get("pt") != [provider]:
+            errors.append(f"{route}: missing or incorrect provider token")
+        counts["app_store_links"] += 1
+if not provider:
+    print("Provider token unset. App Store campaign attribution is unavailable in this build.", file=sys.stderr)
 for title, count in Counter(titles).items():
     if count > 1: errors.append(f'Duplicate title: {title}')
 legacy = Page(ROOT / 'sound-share/index.html')

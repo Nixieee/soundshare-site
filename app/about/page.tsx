@@ -61,7 +61,7 @@ export default function AboutPage() {
         <h2>Independent and transparent</h2>
         <p>
           Nikolay Kalchev is the developer and seller listed for SoundShare on the Mac App Store.
-          The app requires macOS 14 or later, includes a 30-minute production trial, and offers
+          The app requires macOS 14 or later, includes a free 30-minute trial, and offers
           lifetime access as a one-time in-app purchase. There is no SoundShare subscription or
           account to create.
         </p>

@@ -1,6 +1,6 @@
 import { AppStoreBadge } from "@/components/app-store-badge"
 import { AppIcon } from "@/components/app-icon"
-import { APP_STORE_URL } from "@/lib/site"
+import { appStoreDownloadUrl } from "@/lib/site"
 
 export function CTASection({ campaign = "homepage", placement = "final-cta", showReview = false }: { campaign?: string; placement?: string; showReview?: boolean }) {
   return (
@@ -12,7 +12,7 @@ export function CTASection({ campaign = "homepage", placement = "final-cta", sho
         <p>Make your next movie, playlist, or podcast a shared moment.</p>
         <AppStoreBadge campaign={campaign} placement={placement} />
         <p className="cta-fine-print">Free 30-minute trial · macOS 14+ · No subscription</p>
-        {showReview ? <a className="customer-review" href={`${APP_STORE_URL}?see-all=reviews`}><span>“Works like a charm.”</span><span>App Store review · May 21, 2025 ↗</span></a> : null}
+        {showReview ? <a className="customer-review" href={`${appStoreDownloadUrl()}&see-all=reviews`}><span>“Works like a charm.”</span><span>App Store review · May 21, 2025 ↗</span></a> : null}
       </div>
     </section>
   )

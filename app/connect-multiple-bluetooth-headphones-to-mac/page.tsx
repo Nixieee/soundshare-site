@@ -2,9 +2,9 @@ import { coreRelatedGuides, SEOGuideLayout } from "@/components/seo-guide-layout
 import { APPLE_AGGREGATE_SETTINGS_GUIDE, APPLE_BLUETOOTH_GUIDE, createPageMetadata } from "@/lib/site"
 
 export const metadata = createPageMetadata({
-  title: "Connect Multiple Bluetooth Headphones to a Mac",
+  title: "How to Use Two Bluetooth Headphones at Once on Mac",
   description:
-    "Connect multiple Bluetooth headphones to one Mac with SoundShare, balance each listener, and understand device formats, drift, battery, and latency limits.",
+    "Connect two pairs of Bluetooth headphones to one MacBook and play audio through both. Mix AirPods with other headphones and set each volume in SoundShare.",
   pathname: "/connect-multiple-bluetooth-headphones-to-mac/",
 })
 
@@ -35,10 +35,10 @@ export default function ConnectMultipleBluetoothHeadphonesPage() {
   return (
     <SEOGuideLayout
       eyebrow="Mixed headphone setups"
-      title="Connect multiple Bluetooth headphones to a Mac"
-      description="SoundShare is not limited to matching AirPods. If macOS exposes your connected headphones as audio outputs, the app can bring compatible devices into one shared listening session."
+      title="How to use two Bluetooth headphones at once on Mac"
+      description="You can use AirPods and a different pair of Bluetooth headphones together. Connect both to the same Mac, then select them in SoundShare to play the same audio at separate volumes."
       pathname="/connect-multiple-bluetooth-headphones-to-mac/"
-      demoStage="discover"
+      demoStage="volume"
       faqs={faqs}
       sources={[
         {
@@ -58,16 +58,27 @@ export default function ConnectMultipleBluetoothHeadphonesPage() {
       )}
     >
       <section>
-        <h2>Connect the headphones first, then select them in SoundShare</h2>
+        <h2>Connect both pairs to your MacBook</h2>
         <ol>
-          <li>Pair every headphone with the Mac in System Settings → Bluetooth.</li>
-          <li>Make sure each device says “Connected” and is not actively attached to another nearby device.</li>
-          <li>Open SoundShare and select the outputs you want to hear.</li>
-          <li>Start the session and set a comfortable volume for each device.</li>
+          <li>Open System Settings → Bluetooth. Put the first pair in pairing mode and click Connect. Repeat for the second.</li>
+          <li>Check that both pairs still say Connected. If one switches back to a phone, disconnect it there and reconnect it on the Mac.</li>
+          <li>Open SoundShare in the menu bar, select both outputs and click Start Listening.</li>
+          <li>Play a short clip. Turn down one pair in SoundShare while the other listener checks that their volume stays the same.</li>
         </ol>
         <p>
-          The macOS connection is the prerequisite; SoundShare is the layer that makes those outputs
-          useful together for a film, song, podcast, or browser video.
+          Try this with your own headphones during the free trial. If the two listeners hear
+          dialogue at noticeably different times, try a different pair before buying.
+          Bluetooth delay varies by model.
+        </p>
+      </section>
+
+      <section>
+        <h2>Can I use AirPods and Beats together on a MacBook?</h2>
+        <p>
+          You can use different brands when both pairs connect to your Mac as compatible audio
+          outputs. Check that the headphones appear separately in SoundShare. Select both, start
+          sharing and <a href="/audio-sharing-on-mac/#sound-check">check whether both pairs play</a>.
+          A successful sound check confirms you can hear the audio. Try a video as well to check for delay.
         </p>
       </section>
 

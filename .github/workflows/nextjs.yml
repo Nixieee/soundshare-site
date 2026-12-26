@@ -84,6 +84,8 @@ jobs:
           NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL: ${{ secrets.PLAUSIBLE_SCRIPT_URL }}
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Verify exported SEO and local links
+        env:
+          NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN: ${{ secrets.APP_STORE_PROVIDER_TOKEN }}
         run: npm run verify:seo
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

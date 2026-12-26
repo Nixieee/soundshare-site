@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
-import { APP_STORE_URL } from "@/lib/site"
+import { appStoreDownloadUrl } from "@/lib/site"
 
 interface AppStoreLinkProps {
   children: ReactNode
@@ -14,15 +14,9 @@ interface AppStoreLinkProps {
 }
 
 export function AppStoreLink({ children, className, style, campaign = "website", placement = "unspecified", label = "Try SoundShare free on the Mac App Store" }: AppStoreLinkProps) {
-  const url = new URL(APP_STORE_URL)
-  const providerToken = process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN
   const placementToken = ({ header: "hdr", "mobile-menu": "menu", hero: "hero", "guide-hero": "top", "guide-footer": "bottom", "final-cta": "bottom", review: "review", footer: "footer" } as Record<string, string>)[placement] ?? placement.replace(/[^a-zA-Z0-9-]/g, "-").slice(0, 8)
   const campaignBase = campaign.replace(/[^a-zA-Z0-9-]/g, "-")
   const campaignToken = `${campaignBase.slice(0, 29 - placementToken.length)}-${placementToken}`
-  url.searchParams.set("ct", campaignToken)
-  url.searchParams.set("mt", "12")
-  if (providerToken) url.searchParams.set("pt", providerToken)
-
   function trackClick() {
     const detail = { campaign: campaignToken, placement, path: window.location.pathname }
     window.dispatchEvent(new CustomEvent("app_store_click", { detail }))
@@ -30,7 +24,7 @@ export function AppStoreLink({ children, className, style, campaign = "website",
     analyticsWindow.plausible?.("App Store Click", { props: detail })
   }
 
-  return <a href={url.toString()} className={className} style={style} onClick={trackClick} data-campaign={campaignToken} data-placement={placement} aria-label={label}>{children}</a>
+  return <a href={appStoreDownloadUrl()} className={className} style={style} onClick={trackClick} data-campaign={campaignToken} data-placement={placement} aria-label={label}>{children}</a>
 }
 
 interface AppStoreBadgeProps {

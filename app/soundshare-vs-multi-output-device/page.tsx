@@ -17,7 +17,7 @@ const faqs = [
   {
     question: "Is the macOS utility free?",
     answer:
-      `Yes, the underlying Apple utility is included with macOS. SoundShare includes a 30-minute production trial and a ${US_LIFETIME_PRICE} US lifetime purchase for its focused workflow, controls, and automatic cleanup.`,
+      `Yes, the underlying Apple utility is included with macOS. SoundShare includes a free 30-minute trial and a ${US_LIFETIME_PRICE} US lifetime purchase for its focused workflow, controls, and automatic cleanup.`,
   },
   {
     question: "Does SoundShare remove Bluetooth delay?",
@@ -36,11 +36,16 @@ export default function SoundShareVsMultiOutputDevicePage() {
     <SEOGuideLayout
       eyebrow="Honest comparison"
       title="SoundShare vs macOS Multi-Output Device"
-      description="Both approaches can send sound to several outputs. The difference is whether you want a technical configuration object or a reusable shared-listening experience."
+      description="Both can play a movie through two pairs of headphones. SoundShare gives you a volume slider for each pair in the menu bar and switches back when you finish."
       pathname="/soundshare-vs-multi-output-device/"
       demoStage="listen"
       faqs={faqs}
       sources={[
+        {
+          title: "Apple: Play audio through multiple devices at once",
+          href: "https://support.apple.com/guide/audio-midi-setup/ams7c093f372/mac",
+          note: "Apple’s instructions for the built-in option in Audio MIDI Setup.",
+        },
         {
           title: "Apple: Set up audio devices on Mac",
           href: APPLE_AUDIO_DEVICE_GUIDE,
@@ -57,10 +62,10 @@ export default function SoundShareVsMultiOutputDevicePage() {
       <section>
         <h2>Quick recommendation</h2>
         <p>
-          Choose SoundShare when the goal is recurring, everyday listening with AirPods or Bluetooth
-          headphones and you value separate volume controls, device status, and automatic setup.
-          A manual Multi-Output Device remains relevant to technically experienced users working
-          with fixed wired or studio hardware who do not need SoundShare&apos;s workflow.
+          If one of you keeps asking to turn the movie up and the other wants it quieter,
+          try SoundShare with both pairs. You can adjust each listener from the same menu.
+          If you already have a fixed setup and can control each device comfortably, the
+          Multi-Output Device included with macOS may cover everything you need.
         </p>
       </section>
 
@@ -88,22 +93,11 @@ export default function SoundShareVsMultiOutputDevicePage() {
       </section>
 
       <section>
-        <h2>Where SoundShare earns its place</h2>
+        <h2>What to check in the free trial</h2>
         <p>
-          The value is not that macOS is incapable of multi-device audio. It is that SoundShare turns
-          the capability into a product: the current outputs are visible, each listener has a
-          control, device information is close by, and the temporary route follows the listening
-          session instead of becoming another system configuration to maintain.
-        </p>
-      </section>
-
-      <section>
-        <h2>Where SoundShare is not the right tool</h2>
-        <p>
-          SoundShare is not intended for recording studios, microphone aggregation, or elaborate
-          virtual audio routing. If the setup is permanent, wired, and managed by an audio engineer,
-          a low-level macOS configuration or professional routing tool may be more appropriate. For
-          two people opening a MacBook to watch something together, SoundShare is the focused option.
+          Play a scene you both know. Lower the volume on just one pair, check that voices
+          match the picture on both pairs, then stop sharing and check your usual output.
+          If either pair has distracting Bluetooth delay, try a different combination before buying.
         </p>
       </section>
     </SEOGuideLayout>

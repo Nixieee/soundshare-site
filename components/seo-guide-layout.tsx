@@ -5,7 +5,7 @@ import { CTASection } from "@/components/cta-section"
 import { ProductDemo, type ProductDemoStage } from "@/components/product-demo"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { US_LIFETIME_PRICE, CONTENT_UPDATED_ISO, CONTENT_UPDATED_LABEL, LAST_VERIFIED_LABEL, SITE_URL } from "@/lib/site"
+import { US_LIFETIME_PRICE, contentUpdated, LAST_VERIFIED_LABEL, SITE_URL } from "@/lib/site"
 
 interface FAQ {
   question: string
@@ -50,6 +50,7 @@ export function SEOGuideLayout({
   verificationNote = "Content and implementation reviewed against SoundShare 2.2.1 on a MacBook Pro (M2 Pro) running macOS 26.5.2. Device-pair results still depend on the connected hardware.",
   demoStage = "select",
 }: SEOGuideLayoutProps) {
+  const hasSoundCheck = pathname === "/audio-sharing-on-mac/"
   const pageUrl = `${SITE_URL}${pathname}`
   const structuredData = {
     "@context": "https://schema.org",
@@ -60,7 +61,7 @@ export function SEOGuideLayout({
         headline: title,
         description,
         datePublished: published,
-        dateModified: CONTENT_UPDATED_ISO,
+        dateModified: contentUpdated(pathname),
         author: {
           "@type": "Person",
           "@id": `${SITE_URL}/about/#nikolay-kalchev`,
@@ -95,7 +96,9 @@ export function SEOGuideLayout({
   }
 
   const campaign = (pathname.replaceAll("/", "-").replace(/^-|-$/g, "") || "homepage").slice(0, 30)
-  const publishedLabel = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${published}T00:00:00Z`))
+  const dateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
+  const publishedLabel = dateFormat.format(new Date(published))
+  const updated = contentUpdated(pathname)
 
   return (
     <div className="guide-page flex min-h-screen flex-col">
@@ -111,14 +114,15 @@ export function SEOGuideLayout({
                 <p className="max-w-3xl text-base leading-7 text-muted-foreground md:text-xl md:leading-8">{description}</p>
                 <div className="flex flex-wrap items-center gap-4">
                   <AppStoreBadge campaign={campaign} placement="guide-hero" />
-                  <a href="#guide" className="inline-flex min-h-12 items-center rounded-xl border border-border bg-background px-6 text-sm font-semibold shadow-sm hover:bg-accent">Read the guide</a>
+                  <a href={hasSoundCheck ? "#sound-check" : "#guide"} className="inline-flex min-h-12 items-center rounded-xl border border-border bg-background px-6 text-sm font-semibold shadow-sm hover:bg-accent">{hasSoundCheck ? "Test both pairs" : "Read the guide"}</a>
                 </div>
+                <p className="text-sm text-muted-foreground">macOS 14+ · 30 minutes free<br className="sm:hidden" /><span className="hidden sm:inline"> · </span><span className="whitespace-nowrap">Then {US_LIFETIME_PRICE} once in the US</span></p>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
                   <span className="flex items-center gap-2"><UserRound className="h-4 w-4 text-blue-600" /> By Nikolay Kalchev</span>
                   <span className="flex items-center gap-2"><CalendarCheck className="h-4 w-4 text-blue-600" /> Published <time dateTime={published}>{publishedLabel}</time></span>
                   <span className="flex items-center gap-2"><CalendarCheck className="h-4 w-4 text-blue-600" /> Source review {LAST_VERIFIED_LABEL}</span>
                 </div>
-                <details className="guide-verification"><summary>About this guide and its screenshots</summary><p>{verificationNote} Website content updated {CONTENT_UPDATED_LABEL}. Screenshots use sample devices.</p></details>
+                <details className="guide-verification"><summary>About this guide and its screenshots</summary><p>{verificationNote} Website content updated <time dateTime={updated}>{dateFormat.format(new Date(updated))}</time>. Screenshots use sample devices.</p></details>
               </div>
               <ProductDemo compact stage={demoStage} />
             </div>
@@ -202,7 +206,7 @@ export function SEOGuideLayout({
 }
 
 export const coreRelatedGuides = [
-  { title: "How to connect two AirPods to one Mac", href: "/connect-two-airpods-to-mac/" },
+  { title: "Connect two pairs of AirPods to one Mac", href: "/connect-two-airpods-to-mac/" },
   { title: "Audio sharing on Mac", href: "/audio-sharing-on-mac/" },
   { title: "Multiple Bluetooth headphones on Mac", href: "/connect-multiple-bluetooth-headphones-to-mac/" },
   { title: "Mac audio through multiple devices", href: "/mac-audio-output-multiple-devices/" },

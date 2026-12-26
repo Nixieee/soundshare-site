@@ -2,9 +2,9 @@ import { coreRelatedGuides, SEOGuideLayout } from "@/components/seo-guide-layout
 import { APPLE_AGGREGATE_SETTINGS_GUIDE, APPLE_AUDIO_DEVICE_GUIDE, createPageMetadata } from "@/lib/site"
 
 export const metadata = createPageMetadata({
-  title: "Play Mac Audio Through Multiple Devices",
+  title: "Mac Multi-Output Device Volume Control for Headphones",
   description:
-    "Learn why normal Mac output selection stops at one device and how SoundShare routes audio to multiple headphones with drift compensation and cleanup.",
+    "Find out why Mac volume keys can stop working with a Multi-Output Device and how to set a separate listening level for each pair of headphones.",
   pathname: "/mac-audio-output-multiple-devices/",
 })
 
@@ -35,8 +35,8 @@ export default function MacAudioOutputMultipleDevicesPage() {
   return (
     <SEOGuideLayout
       eyebrow="Mac audio output"
-      title="Play Mac audio through multiple devices"
-      description="The regular macOS Sound menu chooses one destination. SoundShare creates the shared route, keeps selected outputs together, and gives each listener a separate volume control."
+      title="How to control volume on multiple Mac outputs"
+      description="Volume keys greyed out while sharing Mac audio? SoundShare gives you a menu bar slider for each compatible pair of headphones, so you can change one without interrupting the other."
       pathname="/mac-audio-output-multiple-devices/"
       demoStage="volume"
       faqs={faqs}
@@ -54,6 +54,23 @@ export default function MacAudioOutputMultipleDevicesPage() {
       ]}
       relatedGuides={coreRelatedGuides.filter((guide) => guide.href !== "/mac-audio-output-multiple-devices/")}
     >
+      <section>
+        <h2 id="volume">Why are the Mac volume keys greyed out?</h2>
+        <p>
+          When a Multi-Output Device is selected, macOS can disable the usual volume slider
+          and keyboard controls. You can still try each headset’s own controls or adjust the
+          individual devices in Audio MIDI Setup where supported. Changing the movie player’s
+          volume changes what both listeners hear.
+        </p>
+        <p>
+          For separate levels in SoundShare, select the two original headphones and start
+          listening. Open Individual Volumes and lower one slider. Ask the other listener to
+          check that their level stays the same with the{" "}
+          <a href="/audio-sharing-on-mac/#sound-check">headphone sound check</a>.
+          If a device doesn’t offer software volume control, try its physical buttons.
+        </p>
+      </section>
+
       <section>
         <h2>Why one Mac normally means one selected output</h2>
         <p>

@@ -3,7 +3,7 @@ import { AppStoreLink } from "@/components/app-store-badge"
 import { FeatureIcon, type FeatureIconName } from "@/components/feature-icon"
 
 const features = [
-  { icon: "headphones", first: "Two AirPods.", second: "One Mac." },
+  { icon: "headphones", first: "Two pairs.", second: "One Mac." },
   { icon: "volume", first: "Separate", second: "volume." },
   { icon: "battery", first: "Battery", second: "at a glance.*" },
   { icon: "menu", first: "In your", second: "menu bar." },

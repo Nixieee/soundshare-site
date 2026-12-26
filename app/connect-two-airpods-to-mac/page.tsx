@@ -3,9 +3,9 @@ import { coreRelatedGuides, SEOGuideLayout } from "@/components/seo-guide-layout
 import { APPLE_AGGREGATE_SETTINGS_GUIDE, APPLE_BLUETOOTH_GUIDE, createPageMetadata } from "@/lib/site"
 
 export const metadata = createPageMetadata({
-  title: "How to Connect Two AirPods to One Mac",
+  title: "How to Connect Two Pairs of AirPods to One Mac",
   description:
-    "Connect two AirPods to one Mac with SoundShare, use separate volume controls, understand Bluetooth latency, and fix missing-device or format problems.",
+    "Connect two pairs of AirPods to the same MacBook, play a movie through both and set separate volumes. Find out what to check if one pair goes silent.",
   pathname: "/connect-two-airpods-to-mac/",
 })
 
@@ -55,12 +55,16 @@ export default function ConnectTwoAirPodsToMacPage() {
   return (
     <SEOGuideLayout
       eyebrow="Two AirPods, one Mac"
-      title="How to connect two AirPods to one Mac"
-      description="The short answer: pair both AirPods in macOS, open SoundShare, select both pairs, and press start. Here is the complete SoundShare workflow and what to check if one pair does not appear."
+      title="How to connect two pairs of AirPods to one Mac"
+      description="You can listen to the same movie on two sets of AirPods. Connect both pairs to your MacBook, then select both in SoundShare and click Start Listening."
       pathname="/connect-two-airpods-to-mac/"
       demoStage="select"
       faqs={faqs}
       sources={[
+        {
+          title: "Apple: Rename your AirPods",
+          href: "https://support.apple.com/guide/airpods/rename-your-airpods-deva392f031a/web",
+        },
         {
           title: "Apple: Connect a Bluetooth device with your Mac",
           href: APPLE_BLUETOOTH_GUIDE,
@@ -84,14 +88,14 @@ export default function ConnectTwoAirPodsToMacPage() {
           <li>A quiet minute to set a comfortable volume for each listener</li>
         </ul>
         <p>
-          Bluetooth pairing alone does not make the Mac play through both pairs. Pairing makes the
-          headphones available; SoundShare handles selecting and synchronizing the outputs for the
-          shared-listening session.
+          If both pairs have the same name, connect and wear one pair first. In System Settings,
+          select your AirPods in the sidebar and enter a name you recognize. The new name
+          also appears on your other devices signed in to the same Apple Account.
         </p>
       </section>
 
       <section>
-        <h2>Connect two AirPods with SoundShare</h2>
+        <h2>Play audio through both pairs with SoundShare</h2>
         <ol className="step-list grid gap-4">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
@@ -162,6 +166,10 @@ export default function ConnectTwoAirPodsToMacPage() {
 
       <section>
         <h2>If one pair does not appear</h2>
+        <p>
+          If the Mac already shows both pairs but one of you hears nothing, try the{" "}
+          <a href="/audio-sharing-on-mac/#sound-check">two-headphone sound check</a>.
+        </p>
         <ol>
           <li>Confirm the missing pair says “Connected” in System Settings → Bluetooth.</li>
           <li>Disconnect it from a nearby iPhone or iPad that may have taken the connection.</li>

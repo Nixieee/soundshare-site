@@ -2,11 +2,11 @@ import { ImageResponse } from "next/og"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 
-interface OGImageOptions { title: string; eyebrow: string }
+interface OGImageOptions { title: string; eyebrow: string; detail?: string }
 export const ogImageSize = { width: 1200, height: 630 }
 export const ogImageContentType = "image/png"
 
-export async function createOGImage({ title, eyebrow }: OGImageOptions) {
+export async function createOGImage({ title, eyebrow, detail = "Two pairs of headphones. One Mac. Your own volume." }: OGImageOptions) {
   const [iconData, appData] = await Promise.all([
     readFile(join(process.cwd(), "public/apple-touch-icon.png"), "base64"),
     readFile(join(process.cwd(), "public/images/product/soundshare-volumes-light.png"), "base64"),
@@ -22,7 +22,7 @@ export async function createOGImage({ title, eyebrow }: OGImageOptions) {
         </div>
         <div style={{ display: "flex", marginTop: "65px", color: "#8479ba", fontSize: "17px", letterSpacing: ".1em", textTransform: "uppercase" }}>{eyebrow}</div>
         <div style={{ display: "flex", marginTop: "24px", fontSize: title.length > 48 ? "53px" : "64px", lineHeight: 1.08, letterSpacing: "-.045em", fontWeight: 700 }}>{title}</div>
-        <div style={{ display: "flex", marginTop: "30px", fontSize: "21px", lineHeight: 1.5, color: "#747078", maxWidth: "590px" }}>Two AirPods or multiple headphones. One Mac. Your own volume.</div>
+        <div style={{ display: "flex", marginTop: "30px", fontSize: "21px", lineHeight: 1.5, color: "#747078", maxWidth: "590px" }}>{detail}</div>
         <div style={{ display: "flex", marginTop: "auto", fontSize: "16px", color: "#8479ba" }}>soundshare.app · Made for listening together</div>
       </div>
       <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", borderRadius: "26px", background: "linear-gradient(135deg, #e7dded, #d6d9e9)" }}>

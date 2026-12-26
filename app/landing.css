@@ -77,6 +77,9 @@
 }
 .simple-feature-grid h2 { font-size: 23px; font-weight: 600; letter-spacing: -.8px; line-height: 1.2; }
 .feature-footnote { margin: 35px auto 30px; font-size: 11px; color: var(--ink-soft); }
+.setup-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32px; padding-bottom: 32px; }
+.setup-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #8479ba; }
+.setup-links a:hover { text-decoration-color: currentColor; }
 .simple-footer { text-align: center; padding-top: 26px; padding-bottom: 28px; border-top: 1px solid hsl(var(--foreground) / .09); color: var(--ink-soft); font-size: 12px; }
 .simple-footer-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 22px; }
 .simple-footer a:hover { color: hsl(var(--foreground)); }
@@ -113,7 +116,7 @@
   .simple-feature-grid { grid-template-columns: repeat(2, 1fr); }
   .simple-actions { gap: 10px; }
   .download-button, .purchase-button { font-size: 13px; padding: 0 15px; min-height: 46px; }
-  .simple-fine-print { font-size: 10px; }
+  .simple-fine-print { font-size: 12px; text-wrap: balance; }
   .feature-footnote { max-width: 280px; line-height: 1.6; }
   .simple-footer-links { gap: 17px; }
 }
@@ -169,4 +172,28 @@
   .support-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
   .support-facts p + p { margin-top: 0; }
   .support-contact { padding: 22px; }
+}
+
+/* An in-guide sound check using the landing page controls and accent. */
+.simple-hero .mac-link { margin: 3px auto 0; max-width: 360px; }
+.mac-link button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.guide-content .pair-check { padding: clamp(18px, 4vw, 36px); border-radius: 22px; background: hsl(var(--card)); border: 1px solid hsl(var(--foreground) / .11); }
+.pair-check .check-caption { display: flex; align-items: center; gap: 8px; color: #665594; font-size: 13px; font-weight: 600; }
+.dark .pair-check .check-caption { color: #c8bde6; }
+.guide-content .pair-check h2 { margin: 12px 0 8px; }
+.guide-content .pair-check p { line-height: 1.6; margin: 0; }
+.guide-content .pair-check .download-button { margin: 18px 0 10px; text-decoration: none; font-weight: 600; color: hsl(var(--background)); }
+.pair-check button:disabled { opacity: .7; }
+.guide-content .pair-check .check-note { font-size: 13px; line-height: 1.55; }
+.check-answers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.check-answers button { border: 1px solid hsl(var(--foreground) / .16); border-radius: 14px; padding: 8px 14px; min-height: 44px; font-weight: 500; font-size: 14px; }
+.check-answers button:hover { border-color: #8479ba; }
+.check-answers button[aria-pressed="true"] { border-color: #8479ba; background: #8479ba26; }
+.pair-check :focus-visible, .mac-link :focus-visible { outline: 3px solid #8479ba; outline-offset: 3px; }
+.check-result { border-top: 1px solid hsl(var(--foreground) / .1); padding-top: 20px; margin-top: 22px; }
+.guide-content .check-result h3 { margin-bottom: 8px; letter-spacing: -.025em; }
+.guide-content .check-result > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; margin-top: 6px; color: hsl(var(--foreground)); text-decoration-color: #8479ba; }
+@media (max-width: 640px) {
+  .check-answers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .check-answers button { padding: 8px 3px; font-size: 13px; }
 }

@@ -1,10 +1,11 @@
+import { HeadphoneCheck } from "@/components/headphone-check"
 import { coreRelatedGuides, SEOGuideLayout } from "@/components/seo-guide-layout"
 import { US_LIFETIME_PRICE, APPLE_AGGREGATE_SETTINGS_GUIDE, APPLE_BLUETOOTH_GUIDE, createPageMetadata } from "@/lib/site"
 
 export const metadata = createPageMetadata({
-  title: "Audio Sharing on Mac with SoundShare",
+  title: "How to Share Audio on a MacBook With Two Headphones",
   description:
-    "Learn how Mac audio sharing works with SoundShare, when to use it for two AirPods or multiple headphones, and what Bluetooth limitations to expect.",
+    "Share Mac audio with two pairs of AirPods or Bluetooth headphones. Try a short sound check, fix silent headphones and set separate volumes in SoundShare.",
   pathname: "/audio-sharing-on-mac/",
 })
 
@@ -27,7 +28,7 @@ const faqs = [
   {
     question: "What does SoundShare cost?",
     answer:
-      `The app includes a 30-minute production trial. The lifetime in-app purchase is ${US_LIFETIME_PRICE} in the US, with regional App Store pricing shown before purchase. There is no subscription.`,
+      `The app includes a free 30-minute trial. The lifetime in-app purchase is ${US_LIFETIME_PRICE} in the US, with regional App Store pricing shown before purchase. There is no subscription.`,
   },
 ]
 
@@ -35,10 +36,10 @@ export default function AudioSharingOnMacPage() {
   return (
     <SEOGuideLayout
       eyebrow="Mac audio sharing"
-      title="Audio Sharing on Mac with SoundShare"
-      description="SoundShare turns a common Mac frustration into a short workflow: connect your headphones, select the outputs in the app, and listen together with individual volume controls."
+      title="How to share audio on a Mac"
+      description="Watching a movie together on one MacBook? Connect both pairs of headphones, select them in SoundShare and start listening. Try the sound check below to make sure you can both hear."
       pathname="/audio-sharing-on-mac/"
-      demoStage="listen"
+      demoStage="volume"
       faqs={faqs}
       sources={[
         {
@@ -55,25 +56,28 @@ export default function AudioSharingOnMacPage() {
       relatedGuides={coreRelatedGuides.filter((guide) => guide.href !== "/audio-sharing-on-mac/")}
     >
       <section>
-        <h2>The practical answer</h2>
-        <p>
-          A Mac can remember several Bluetooth devices, but its normal Sound menu expects one output
-          at a time. SoundShare is built for the moment when two people want to hear the same Mac:
-          choose the connected outputs, start the session, and control each listener separately.
-        </p>
+        <h2>How to play the same sound through both pairs</h2>
+        <ol>
+          <li>Open System Settings → Bluetooth. Check that both pairs say Connected on this Mac.</li>
+          <li>Install SoundShare from the Mac App Store. Click its menu bar icon, select both headphones and click Start Listening.</li>
+          <li>Play a short scene with dialogue. Adjust each pair in SoundShare so you can both hear it comfortably.</li>
+          <li>When the movie ends, click Stop Listening. SoundShare restores the previous output.</li>
+        </ol>
       </section>
 
+      <HeadphoneCheck />
+
       <section>
-        <h2>How to share Mac audio</h2>
-        <ol>
-          <li>Connect each AirPods set or Bluetooth headphone in macOS Bluetooth settings.</li>
-          <li>Open SoundShare and select the outputs for the listening session.</li>
-          <li>Start sharing, then play the movie, music, podcast, or browser audio.</li>
-          <li>Use SoundShare&apos;s per-device sliders to balance the volume.</li>
-        </ol>
+        <h2>Both pairs are connected. Why can only one of us hear?</h2>
         <p>
-          SoundShare lives in the menu bar, so the controls remain close without taking over your
-          screen. When you stop sharing, it cleans up the temporary audio route it created.
+          Bluetooth connects the headphones to your Mac. The Sound menu still sends audio to one
+          output at a time. If selecting the second pair silences the first, choose both pairs
+          together in SoundShare. If your video player has its own output selector, set it to the
+          system default so it follows the Mac.
+        </p>
+        <p>
+          For pairing help, see <a href="/connect-two-airpods-to-mac/">two pairs of AirPods</a> or{" "}
+          <a href="/connect-multiple-bluetooth-headphones-to-mac/">mixed Bluetooth headphones</a>.
         </p>
       </section>
 
@@ -95,7 +99,7 @@ export default function AudioSharingOnMacPage() {
       </section>
 
       <section>
-        <h2>What the app does—and does not do</h2>
+        <h2>What can SoundShare control?</h2>
         <div className="overflow-x-auto rounded-2xl border border-border">
           <table>
             <thead>
@@ -112,12 +116,11 @@ export default function AudioSharingOnMacPage() {
       </section>
 
       <section>
-        <h2>Why SoundShare instead of a manual audio route?</h2>
+        <h2>Can I do this without installing an app?</h2>
         <p>
-          macOS includes technical audio utilities, but they are organized around device
-          configuration rather than two people listening together. SoundShare puts device
-          selection, sync status, battery information, and separate volume controls in one focused
-          interface—and recreates the route for you the next time you need it.
+          Yes. Audio MIDI Setup comes with macOS and can combine outputs. SoundShare puts both
+          volume sliders in the menu bar and switches back when you finish.
+          {" "}<a href="/soundshare-vs-multi-output-device/">Compare the two options</a>.
         </p>
       </section>
 
